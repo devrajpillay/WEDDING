@@ -22,9 +22,8 @@ body{background-color:#380b13}
   pointer-events:none;color:#ffe1a3;text-shadow:0 2px 8px #180302,0 0 18px #260406;
   font-size:min(calc(var(--sheet)*.1),5.6svh);line-height:1.32;
 }
-#names i{font:italic 1em var(--script)}
-#names [lang=en]{font:small-caps .49em/1.3 Georgia,serif;letter-spacing:.09em;color:#fff4dd}
-#names em{font-variant:normal;letter-spacing:normal}
+#names{font-family:var(--couple-font)}
+#names .name-connector{font-size:.75em;color:#ffd385}
 html:not(.still) #names{animation:announce .68s ease-out both}
 @keyframes announce{from{opacity:0;transform:translateY(8px)}}
 @media (orientation:landscape) and (max-height:540px) and (min-width:540px){
@@ -51,9 +50,14 @@ html:not(.still) #names{animation:announce .68s ease-out both}
 #invocation:before{content:"";position:absolute;inset:8% 3%;border:1px solid #c79456;border-radius:50% 50% 8px 8px / 21% 21% 8px 8px}
 .tied #invocation{clip-path:inset(calc(56% - var(--axle)*.43 - var(--distance)*.1) 0 calc(44% - var(--axle)*.43 - var(--distance)*.1))}
 #invocation img{height:18%;max-width:40%;position:relative}
-#morya{color:#a42320;font:400 min(calc(var(--sheet)*.15),max(35px,6.3vh))/1.21 "Yatra One",var(--marathi);margin:.16em 0;outline:none}
-#morya span{display:block}
-#morya span:nth-child(2){font-size:.69em;color:#ad531b}
+.invocation-prayer{
+  color:#8b481f;margin:.3em 0 0;
+  font:400 clamp(12px,min(calc(var(--sheet)*.05),2.8svh),24px)/1.4 var(--marathi);
+}
+#scroll-title{
+  color:#a42320;margin:.24em 0 .44em;outline:none;
+  font:400 min(calc(var(--sheet)*.108),5.8svh)/1.2 var(--couple-font);
+}
 .tied #invocation > *{opacity:0}
 #silk{user-select:none;-webkit-user-select:none}
 #pull{

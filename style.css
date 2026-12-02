@@ -3,6 +3,7 @@
   --ink:#821d31;
   --gold:#95602c;
   --marathi:"Tiro Devanagari Marathi";
+  --couple-font:"Rozha One",var(--marathi);
   --script: "Cormorant Garamond", Georgia, serif;
   --w:min(100vw,560px);
   color:var(--ink);
@@ -16,7 +17,7 @@ button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button{border:none;background:none}
 a{text-decoration:none}
 button:focus-visible,a:focus-visible{outline:3px solid #ba7836;outline-offset:3px}
-header{position:relative;isolation:isolate}
+header{position:relative;isolation:isolate;margin-block-end:clamp(18px,4vw,36px)}
 .cover{position:relative;z-index:1;padding-top:calc(var(--w) * .129)}
 .toran{position:absolute;inset:0 0 auto;height:calc(var(--w) * .66667);background:url('assets/toran.webp') center top/100% auto no-repeat;mask-image:linear-gradient(#000 87%,transparent);-webkit-mask-image:linear-gradient(#000 87%,transparent)}
 .bell{position:absolute;top:34%;width:12%;min-width:44px;height:53%;padding:0;background:var(--paper);touch-action:manipulation}
@@ -29,20 +30,35 @@ html:not(.still) .bell.ring:after{animation:ring 1.9s ease-in-out}
 .lettering{position:relative;pointer-events:none}
 .ganesh{display:block;width:calc(var(--w)*.12);margin:auto}
 .prayer{font-size:calc(var(--w)*.076);line-height:1.45;max-width:74%;margin:.25em auto 0;color:#943a19;text-shadow:0 1px #fff}
-h1{font-size:calc(var(--w)*.147);width:73%;position:relative;line-height:1.34;margin:.24em auto 0;text-shadow:0 1px #fff,0 2px 0 #ae734133}
-h1 span{display:block;width:max-content;max-width:100%;position:relative;margin-left:7%}
-h1 span:last-child{margin:-.19em 6% 0 auto}
-h1 i{position:absolute;left:64%;top:.12em;color:#b47735;font:500 italic 1em/1 var(--script)}
-.english{display:flex;justify-content:center;align-items:center;gap:.65em;font:400 max(12px,calc(var(--w)*.032))/1.35 Georgia,serif;letter-spacing:.22em;margin-top:.12em}
-.english em{font:italic 500 1.65em/1 var(--script);color:var(--gold);letter-spacing:0}
-.read{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;pointer-events:auto;margin:10px auto 0;color:#774825;font-size:max(16px,calc(var(--w)*.037))}
-.read svg{width:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.couple-names{
+  position:relative;width:74%;margin:.34em auto 0;
+  font:400 calc(var(--w)*.16)/1.16 var(--couple-font);
+  text-shadow:0 1px #fff9f0,0 2px 0 #ae73412e;
+}
+.couple-names span{display:block;width:max-content;max-width:100%;margin-left:7%}
+.couple-names span:last-child{margin:-.1em 6% 0 auto}
+.couple-names .name-connector{position:absolute;left:63%;top:.24em;color:#9b612d;font-size:.64em}
+.cover-actions{
+  position:relative;width:max-content;margin:12px auto 0;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.cover-actions :is(.read,#bless){pointer-events:auto}
+.read svg{fill:none;stroke:currentColor;stroke-width:1.6}
+.cover-actions #bless{
+  display:grid;place-items:center;width:48px;height:48px;padding:0;
+  border:3px double #d9ab67;border-radius:50%;
+  background:#7a2034;color:#ffe9b8;box-shadow:0 3px 10px #35111b28;
+}
+#bless svg{width:32px;height:21px}
+#bless:hover{background:#641528}
+#thanks{
+  position:absolute;z-index:1;top:calc(100% + 7px);left:50%;transform:translateX(-50%);
+  width:max-content;max-width:min(85vw,330px);font-size:clamp(12px,3.4vw,15px);color:#7a2034;
+}
+#thanks:not(:empty){
+  border:1px solid #d9ab67;border-radius:14px;padding:.28em .75em;background:#fff5e4;
+}
 .scene{margin-top:calc(var(--w)*-.20);mask-image:linear-gradient(transparent,black 16%,black 98%,transparent);-webkit-mask-image:linear-gradient(transparent,black 16%,black 98%,transparent)}
-.blessing{position:relative;margin:-5px auto 0;padding:8px 0 12px}
-#bless{background:var(--ink);color:var(--paper);padding:10px 31px;min-height:52px;border-radius:50px;outline:1px solid #deb676;outline-offset:-5px;display:inline-flex;align-items:center;gap:11px;font-size:19px;box-shadow:0 5px 16px #712b2024}
-#bless:focus-visible{box-shadow:0 0 0 3px #ba7836}
-#bless svg{width:32px;height:22px;color:#ffda92}
-#thanks{font-size:16px;min-height:1.6em;margin-top:9px}
 #invite{scroll-margin-top:15px;padding:0 4%}
 .letter{position:relative;color:#fff2db;background:radial-gradient(ellipse at center,#761e31 22%,transparent 95%),url("assets/buti.svg"),#651829;padding:54px 10%;overflow-wrap:anywhere;line-height:1.65;font-size:clamp(18px,4.7vw,23px)}
 .letter:before,.letter:after{content:"";position:absolute;pointer-events:none;inset:10px;border:1px solid #d6a361}
@@ -64,11 +80,16 @@ footer a, footer button{display:grid;place-items:center;min-height:44px;padding:
   main{max-width:calc(var(--w)*2);margin:4vh auto;border:5px double #d29f5b;box-sizing:content-box}
   header{display:grid;grid-template-columns:1fr 1fr}
   .cover{padding-top:calc(var(--w)*.222)}
-  h1{margin-top:.45em}
-  .read{margin-top:1.75em}
+  .couple-names{margin-top:.45em}
+  .cover-actions{margin-top:20px}
   .scene{margin:0;mask-image:none;-webkit-mask-image:none}
-  .blessing{padding-top:28px}
   .letter{padding:64px 19%}
+}
+@media (orientation:landscape) and (max-height:540px){
+  .cover{padding-top:clamp(24px,8svh,44px)}
+  .cover .ganesh{width:clamp(24px,10svh,48px)}
+  .cover .prayer{font-size:min(calc(var(--w)*.076),5.7svh)}
+  .couple-names{font-size:min(calc(var(--w)*.16),15svh)}
 }
 /* Move closer to the ceremony on scroll, keeping the fire and faces
    on the same plane. Older browsers retain the painted composition. */
@@ -83,8 +104,7 @@ footer a, footer button{display:grid;place-items:center;min-height:44px;padding:
     @keyframes approach{to{transform:scale(1.065)}}
   }
 }
-/* Gotu's long horizontal strokes need more space beside the bells and ampersand. */
+/* Leave room for Gotu's wider prayer beside the bells. */
 [data-font=gotu] .prayer{font-size:calc(var(--w)*.064)}
-[data-font=gotu] h1{font-size:calc(var(--w)*.128);line-height:1.5}
 [data-font=gotu] .prologue{font-size:calc(var(--sheet)*.055)}
 [data-font=gotu] .diya-name{font-size:1em}

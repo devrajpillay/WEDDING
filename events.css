@@ -53,7 +53,6 @@
   #pull{left:calc(73% - 42px);top:calc(32.88% - var(--axle)*.95)}
   .shade{background:#20070789}
   #fold.unfurled #manuscript{top:12%;bottom:22%}
-  #morya{font-size:clamp(23px,7.8svh,38px)}
   .continue{top:83%;font-size:17px}
   .garland{width:23vh}
   .samai{bottom:76%}

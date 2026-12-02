@@ -66,7 +66,7 @@
       if (current !== sequence) return;
       names.hidden = next.hidden = false;
       fold.classList.remove('opening');
-      document.title = 'Ankit weds Pranita · अंकित व प्रणिता | शुभविवाह';
+      document.title = 'अंकित व प्रणिता | शुभविवाह';
       const target = get(location.hash.slice(1));
       if (target?.closest('main')) target.scrollIntoView();
     };
@@ -74,11 +74,11 @@
     const opening = paper.getAnimations?.().find(a => a.transitionProperty === 'clip-path');
     if (opening) opening.finished.then(reveal, reveal);
     else reveal();
-    get('morya').focus({preventScroll:true});
+    get('scroll-title').focus({preventScroll:true});
     if (still()) { silk.hidden = true; return; }
     timer=setTimeout(() => { silk.hidden = true; shower(paper); },1150);
     if (window.Motion) {
-      flourish=Motion.animate('#invocation > img, .jaswand, #morya span',
+      flourish=Motion.animate('#invocation > img, .invocation-prayer, #scroll-title, .jaswand',
         {opacity:[0,1],transform:['translateY(16px) scale(.9)','translateY(0) scale(1)']},
         {delay:Motion.stagger(.105,{startDelay:.55}),duration:.55,ease:'easeOut'});
     }

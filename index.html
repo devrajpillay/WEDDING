@@ -71,14 +71,14 @@
   </div>
   <div class="reveal" aria-live="polite">
     <div id="names" hidden>
-      <p>अंकित <i>&amp;</i> प्रणिता</p>
-      <p lang="en">Ankit <em>weds</em> Pranita</p>
+      <p>अंकित <span class="name-connector">व</span> प्रणिता</p>
     </div>
   </div>
   <div id="manuscript">
     <div id="invocation" inert>
       <img src="assets/ganesh.svg" alt="">
-      <h2 tabindex="-1" id="morya"><span>गणपती</span> <span>बाप्पा</span> <span>मोरया</span></h2>
+      <p class="invocation-prayer">गणपती बाप्पा मोरया</p>
+      <h2 tabindex="-1" id="scroll-title">स्नेह आमंत्रण</h2>
       <button type="button" class="jaswand" aria-label="गणरायाला फुले अर्पण करा"><img src="assets/jaswand.webp" alt="लाल जास्वंद"></button>
     </div>
     <div class="rod upper"></div><div class="rod lower"></div>
@@ -126,17 +126,16 @@
 <div class="lettering">
 <img src="assets/ganesh.svg" alt="" class="ganesh">
 <p class="prayer">॥ ॐ गं गणपतये नमः ॥</p>
-<h1 aria-label="अंकित व प्रणिता"><span>अंकित</span><i aria-hidden="true">&amp;</i><span>प्रणिता</span></h1>
-<p class="english" lang="en">ANKIT <em>weds</em> PRANITA</p>
+<h1 class="couple-names" aria-label="अंकित व प्रणिता"><span>अंकित</span><small class="name-connector" aria-hidden="true">व</small><span>प्रणिता</span></h1>
+<div class="cover-actions">
 <a href="#invite" class="read" aria-label="पत्रिका वाचा" title="पत्रिका वाचा"><svg aria-hidden="true" viewBox="0 0 26 26"><use href="#icon-letter"/></svg></a>
+<button type="button" id="bless" aria-label="फुले उधळा" title="फुले उधळा"><svg aria-hidden="true" viewBox="0 0 72 45"><use href="#lotus"/></svg></button>
+<p id="thanks" role="status"></p>
+</div>
 </div>
 </div>
 <div class="scene"><img src="assets/ceremony-peshwai.webp" width="1122" height="1402" alt="मंडपात होमकुंडासमोर बसलेले वर अंकित आणि वधू प्रणिता"></div>
 </header>
-<div class="blessing">
-<button id="bless"><svg aria-hidden="true"><use href="#lotus"/></svg> फुले उधळा</button>
-<p id="thanks" role="status"></p>
-</div>
 <section id="invite" aria-label="सप्रेम निमंत्रण">
 <div class="letter" id="letter">
 <div class="ornament"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
