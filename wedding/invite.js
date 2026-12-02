@@ -127,6 +127,6 @@ if ('IntersectionObserver' in window) {
   const icons = new IntersectionObserver(entries => {
     for (const entry of entries) entry.target.classList.toggle('icon-visible', entry.isIntersecting);
   });
-  document.querySelectorAll('.maps-button,.read,.schedule-link,.continue,.pull-hint,#up')
+  document.querySelectorAll('.maps-button,.schedule-link,.continue,.pull-hint,#up')
     .forEach(control => icons.observe(control));
 }

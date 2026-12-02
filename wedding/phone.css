@@ -17,7 +17,7 @@
 .prologue::after{width:calc(var(--sheet)*.47)}
 .pull-hint{color:#fff2cd;line-height:1.3}
 .pull-hint svg{color:#ffd880}
-.continue,.schedule-link,.read,#up{
+.continue,.schedule-link,#up{
   box-shadow:inset 0 0 0 3px #ffdf991c,0 3px 10px #35111b28;
   border:3px double #d9ab67;
 }
@@ -26,7 +26,6 @@
 #invocation{border-inline-color:#996433}
 .ganesh{width:calc(var(--w)*.108)}
 .couple-names{margin-top:.22em}
-.read{color:#872833;background:#fff5e4}
 .cover-actions::before,.cover-actions::after{
   content:"";position:absolute;width:11vw;height:1px;right:calc(100% + 10px);
   background:linear-gradient(90deg,transparent,#c39157);

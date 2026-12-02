@@ -57,17 +57,17 @@
   .garland{width:23vh}
   .samai{bottom:76%}
 }
-.read,.schedule-link,.continue,#up{
+.schedule-link,.continue,#up{
   display:inline-grid;place-items:center;width:48px;height:48px;
   border:1px solid #c28b4c;border-radius:50%;padding:0;
 }
 .schedule-link,.continue{background:#460e20b8;color:#ffe2aa}
 .schedule-link{margin-top:18px}
-.read,#up{background:#fff6dfba;color:#7a2034}
-:is(.read,.continue,.schedule-link,#up,.pull-hint) svg{width:28px;height:28px}
+#up{background:#fff6dfba;color:#7a2034}
+:is(.continue,.schedule-link,#up,.pull-hint) svg{width:28px;height:28px}
 #up svg{rotate:180deg}
 .pull-hint svg{display:block;margin:0 auto}
-:is(.read,.schedule-link,.continue,#up):hover{border-color:currentColor}
+:is(.schedule-link,.continue,#up):hover{border-color:currentColor}
 @keyframes nudge{0%,54%,100%{transform:translateY(0)}68%{transform:translateY(3px)}82%{transform:translateY(-1px)}}
 @keyframes liftPin{0%,50%,100%{transform:translateY(0)}65%,84%{transform:translateY(-2.3px)}75%{transform:translateY(-.4px)}}
 html:not(.still) .icon-visible:not(.maps-button) svg{animation:nudge 2.8s ease-in-out infinite}

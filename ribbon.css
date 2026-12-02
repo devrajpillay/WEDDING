@@ -26,6 +26,8 @@ body{background-color:#380b13}
   font-size:min(calc(var(--sheet)*.1),5.6svh);line-height:1.32;
 }
 #names{font-family:var(--couple-font)}
+#names p{display:flex;align-items:center;justify-content:center;gap:.2em}
+#names .name-lettering{height:1.9em;max-width:42%}
 #names .name-connector{font-size:.75em;color:#ffd385}
 html:not(.still) #names{animation:announce .68s ease-out both}
 @keyframes announce{from{opacity:0;transform:translateY(8px)}}

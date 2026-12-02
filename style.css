@@ -31,21 +31,23 @@ html:not(.still) .bell.ring:after{animation:ring 1.9s ease-in-out}
 .ganesh{display:block;width:calc(var(--w)*.12);margin:auto}
 .prayer{font-size:calc(var(--w)*.076);line-height:1.45;max-width:74%;margin:.25em auto 0;color:#943a19;text-shadow:0 1px #fff}
 .couple-names{
-  position:relative;width:74%;margin:.34em auto 0;
-  font:400 calc(var(--w)*.16)/1.16 var(--couple-font);
-  text-shadow:0 1px #fff9f0,0 2px 0 #ae73412e;
+  --name-height:clamp(80px,calc(var(--w)*.31),158px);
+  position:relative;width:81%;margin:.34em auto 0;
+  font:400 calc(var(--w)*.112)/1.16 var(--couple-font);
 }
-.couple-names span{display:block;width:max-content;max-width:100%;margin-left:7%}
-.couple-names span:last-child{margin:-.1em 6% 0 auto}
-.couple-names .name-connector{position:absolute;left:63%;top:.24em;color:#9b612d;font-size:.64em}
+.name-lettering{display:block;width:auto;height:1.5em;object-fit:contain}
+.couple-names .name-lettering{height:var(--name-height);max-width:72%;margin-left:2%}
+.couple-names .name-lettering:last-child{margin:calc(var(--name-height)*-.34) 5% 0 auto}
+.couple-names .name-connector{position:absolute;left:63%;top:22%;color:#9b612d;font-size:.84em}
+.reveal .name-lettering,.sign .name-lettering{
+  filter:brightness(0) invert(1) brightness(.79) sepia(.7) saturate(1.4);
+}
 .cover-actions{
   position:relative;width:max-content;margin:12px auto 0;
-  display:flex;align-items:center;justify-content:center;gap:12px;
+  display:flex;align-items:center;justify-content:center;
 }
-.cover-actions :is(.read,#bless){pointer-events:auto}
-.read svg{fill:none;stroke:currentColor;stroke-width:1.6}
 .cover-actions #bless{
-  display:grid;place-items:center;width:48px;height:48px;padding:0;
+  display:grid;place-items:center;width:48px;height:48px;padding:0;pointer-events:auto;
   border:3px double #d9ab67;border-radius:50%;
   background:#7a2034;color:#ffe9b8;box-shadow:0 3px 10px #35111b28;
 }
@@ -72,7 +74,7 @@ h3{font-size:1.2em;margin:1.25em 0 .24em}
 #message,#address{white-space:pre-line}
 #map{display:inline-flex;align-items:center;min-height:48px;margin:10px auto;color:#ffda96;text-decoration:underline;text-underline-offset:6px}
 .end{margin:24px 0 14px}
-.sign{font-size:1.35em}
+.sign{display:flex;align-items:center;justify-content:center;gap:.24em;font-size:1.35em}
 footer{padding:20px 10px max(20px,env(safe-area-inset-bottom));color:#754a2e;display:flex;justify-content:center;gap:16px;align-items:center}
 footer a, footer button{display:grid;place-items:center;min-height:44px;padding:0 4px}
 @media(min-width:900px){
@@ -89,7 +91,7 @@ footer a, footer button{display:grid;place-items:center;min-height:44px;padding:
   .cover{padding-top:clamp(24px,8svh,44px)}
   .cover .ganesh{width:clamp(24px,10svh,48px)}
   .cover .prayer{font-size:min(calc(var(--w)*.076),5.7svh)}
-  .couple-names{font-size:min(calc(var(--w)*.16),15svh)}
+  .couple-names{--name-height:min(calc(var(--w)*.31),24svh);font-size:min(calc(var(--w)*.112),10svh)}
 }
 /* Move closer to the ceremony on scroll, keeping the fire and faces
    on the same plane. Older browsers retain the painted composition. */
