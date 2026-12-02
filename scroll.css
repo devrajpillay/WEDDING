@@ -2,24 +2,24 @@
   :root { --opening-hold: min(22svh, 190px); }
 
   /* The invitation moves over the opening during its brief hold. */
-  html:not(.still) #fold.unfurled::after {
+  html:not(.still) #fold.unfurled:not(.opening)::after {
     content: "";
     display: block;
     height: var(--opening-hold);
   }
 
-  html:not(.still) #fold.unfurled .opening-stage {
+  html:not(.still) #fold.unfurled:not(.opening) .opening-stage {
     position: sticky;
     top: 0;
   }
 
-  html:not(.still) #fold.unfurled:not([hidden]) + main {
+  html:not(.still) #fold.unfurled:not(.opening, [hidden]) + main {
     position: relative;
     margin-block-start: calc(0px - var(--opening-hold));
   }
 
   @media (min-width:900px) {
-    html:not(.still) #fold.unfurled:not([hidden]) + main {
+    html:not(.still) #fold.unfurled:not(.opening, [hidden]) + main {
       margin-block-start: calc(4vh - var(--opening-hold));
     }
   }

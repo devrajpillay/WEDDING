@@ -10,11 +10,6 @@
   content:"";width:13%;height:1px;background:linear-gradient(90deg,transparent,#d49243)
 }
 .occasion::after{transform:scaleX(-1)}
-.prologue .pair{
-  color:#ffdc95;font-size:1.76em;line-height:1.28;
-  text-shadow:0 1px #a04f22,0 4px 14px #230700;
-}
-.pair i{font-size:.89em;color:#ffefbf}
 .prologue::after,#events-title::after,#goodwill::before,.letter .ornament{
   content:"";display:block;width:min(52vw,226px);aspect-ratio:240/32;
   background:url("assets/zari.svg") center / contain no-repeat;margin:0 auto;

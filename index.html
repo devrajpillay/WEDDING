@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#45121b">
-<title>Ankit weds Pranita · अंकित व प्रणिता | शुभविवाह</title>
+<title>शुभविवाह · विवाहपत्रिका</title>
 <link rel="preload" as="image" media="(min-aspect-ratio: 4/5)" href="assets/durbar.webp">
 <link rel="preload" as="image" media="(max-aspect-ratio: 4/5)" href="assets/durbar-phone.webp">
 <link rel="icon" href="assets/ganesh.svg">
@@ -68,7 +68,12 @@
   <div class="prologue">
     <p>॥ ॐ गं गणपतये नमः ॥</p>
     <p class="occasion">शुभविवाह</p>
-    <p class="pair">अंकित <i>&amp;</i> प्रणिता</p>
+  </div>
+  <div class="reveal" aria-live="polite">
+    <div id="names" hidden>
+      <p>अंकित <i>&amp;</i> प्रणिता</p>
+      <p lang="en">Ankit <em>weds</em> Pranita</p>
+    </div>
   </div>
   <div id="manuscript">
     <div id="invocation" inert>
@@ -101,6 +106,16 @@
   <a class="continue" href="#couple" aria-label="विवाहपत्रिका पाहा" title="विवाहपत्रिका पाहा" hidden><svg aria-hidden="true" viewBox="0 0 26 26"><use href="#icon-down"/></svg></a>
   </div>
 </section>
+<script>
+  // Show the closed roll before the invitation can paint.
+  if ('inert' in HTMLElement.prototype && window.PointerEvent && ['', '#top', '#fold'].includes(location.hash)) {
+    const cover = document.getElementById('fold');
+    cover.hidden = false;
+    addEventListener('load', () => {
+      if (!document.getElementById('pull').onclick) cover.hidden = true;
+    }, { once: true });
+  }
+</script>
 <main id="couple">
 <header>
 <div class="cover">

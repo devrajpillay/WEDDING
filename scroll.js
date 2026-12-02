@@ -8,13 +8,13 @@
   let nativeGlide = false;
 
   function sync() {
-    const tied = fold.classList.contains('tied') && !fold.hidden;
-    if (nativeGlide && (!animated() || tied)) {
+    const sealed = !fold.hidden && fold.matches('.tied,.opening');
+    if (nativeGlide && (!animated() || sealed)) {
       window.scrollTo({ top: window.scrollY, behavior: 'instant' });
       nativeGlide = false;
     }
     // Touch-only phones and the closed ribbon need no animation loop.
-    if (!window.Lenis || !pointer.matches || !animated() || tied) {
+    if (!window.Lenis || !pointer.matches || !animated() || sealed) {
       if (lenis) {
         lenis.stop();
         lenis.destroy();

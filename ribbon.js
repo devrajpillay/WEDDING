@@ -33,7 +33,9 @@
   };
   lower.onclick = () => { coverDate(true); veil.focus(); };
 
-  let gesture, ignoreClick = false, timer, flourish;
+  const sealedTitle = document.title;
+  const names = get('names');
+  let gesture, ignoreClick = false, timer, flourish, sequence = 0;
   function stretch(dy) {
     const length = Math.max(0, Math.min(95, dy));
     fold.style.setProperty('--distance', length+'px');
@@ -42,6 +44,9 @@
   function tie() {
     clearTimeout(timer);
     flourish?.cancel();
+    sequence++;
+    names.hidden = true;
+    document.title = sealedTitle;
     fold.className = 'tied';
     fold.hidden = silk.hidden = silk.inert = false;
     paper.inert = next.hidden = true;
@@ -52,14 +57,28 @@
   function open() {
     if (!fold.classList.contains('tied')) return;
     fold.classList.replace('tied','unfurled');
+    fold.classList.add('opening');
     pull.setAttribute('aria-expanded','true');
     silk.inert = true;
-    paper.inert = next.hidden = false;
+    paper.inert = false;
+    const current = sequence;
+    const reveal = () => {
+      if (current !== sequence) return;
+      names.hidden = next.hidden = false;
+      fold.classList.remove('opening');
+      document.title = 'Ankit weds Pranita · अंकित व प्रणिता | शुभविवाह';
+      const target = get(location.hash.slice(1));
+      if (target?.closest('main')) target.scrollIntoView();
+    };
+    // Wait for the roll to finish opening before showing either name.
+    const opening = paper.getAnimations?.().find(animation => animation.transitionProperty === 'clip-path');
+    if (opening) opening.finished.then(reveal, reveal);
+    else reveal();
     get('morya').focus({preventScroll:true});
     if (still()) { silk.hidden = true; return; }
     timer=setTimeout(() => { silk.hidden = true; shower(paper); },1150);
     if (window.Motion) {
-      flourish=Motion.animate('#invocation > img, .jaswand, #morya span, .continue',
+      flourish=Motion.animate('#invocation > img, .jaswand, #morya span',
         {opacity:[0,1],transform:['translateY(16px) scale(.9)','translateY(0) scale(1)']},
         {delay:Motion.stagger(.105,{startDelay:.55}),duration:.55,ease:'easeOut'});
     }
@@ -101,6 +120,6 @@
   window.addEventListener('hashchange', () => {
     if (fold.hidden || !fold.classList.contains('tied')) return;
     const target = document.getElementById(location.hash.slice(1));
-    if (target?.closest('main')) { open(); target.scrollIntoView(); }
+    if (target?.closest('main')) open();
   });
 })();
