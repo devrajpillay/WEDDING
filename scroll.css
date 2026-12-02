@@ -24,20 +24,26 @@
     }
   }
 
-  html:not(.still) #finale .vista {
+  /* Keep the sticky area above the message so it cannot cover the button. */
+  html:not(.still) .finale-stage::after {
+    content: "";
+    display: block;
+    height: clamp(24px, 5svh, 44px);
+  }
+
+  html:not(.still) .finale-stage > .vista {
     position: sticky;
     top: 0;
   }
 
   @media (max-width:599px) and (orientation:portrait) {
-    html:not(.still) #finale .vista {
+    html:not(.still) .finale-stage > .vista {
       top: max(0px, calc(100svh - 125vw - 120px));
     }
   }
 
   html:not(.still) #goodwill {
-    position: relative;
-    background: var(--finale-surface);
+    padding-block-start: 0;
   }
 }
 

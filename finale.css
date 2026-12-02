@@ -4,7 +4,7 @@
   html:not(.still) #veil img{transition:transform .75s ease}
   html:not(.still) #veil:hover img{transform:scale(1.045)}
 }
-#finale{--finale-surface:var(--paper);margin:12px auto 18px;scroll-margin-top:12px}
+#finale{margin:12px auto 18px;scroll-margin-top:12px}
 .vista{
   position:relative;isolation:isolate;overflow:hidden;margin:auto;
   width:min(100%,max(400px,70svh),720px);aspect-ratio:4/5;

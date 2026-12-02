@@ -60,7 +60,7 @@
   position:absolute;z-index:1;bottom:-18px;left:50%;transform:translateX(-50%);
   box-shadow:0 0 0 4px #ffe6bf,0 5px 10px #82431145;
 }
-#finale{--finale-surface:#571427;margin:0;background:var(--finale-surface);color:#ffebc7}
+#finale{margin:0;background:#571427;color:#ffebc7}
 .vista{width:100%}
 #goodwill{padding:22px 10% 16px}
 #goodwill::before{margin-bottom:14px}
