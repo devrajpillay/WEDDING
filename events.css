@@ -50,7 +50,6 @@
   .prologue{left:1%;right:51%;top:51%}
   #fold.tied #manuscript{left:73%;top:6%;bottom:46%}
   #pull{left:calc(73% - 42px);top:calc(32.88% - var(--axle)*.95)}
-  .pull-hint{left:73%;width:45%;top:max(71%,calc(33% + 125px));font-size:17px}
   .shade{background:#20070789}
   #fold.unfurled #manuscript{top:12%;bottom:22%}
   #morya{font-size:clamp(23px,7.8svh,38px)}
@@ -65,12 +64,10 @@
 .schedule-link,.continue{background:#460e20b8;color:#ffe2aa}
 .schedule-link{margin-top:18px}
 .read,#up{background:#fff6dfba;color:#7a2034}
-:is(.read,.continue,.schedule-link,#up,.pull-hint) svg{width:28px;height:28px}
+:is(.read,.continue,.schedule-link,#up) svg{width:28px;height:28px}
 #up svg{rotate:180deg}
-.pull-hint svg{display:block;margin:0 auto}
 :is(.read,.schedule-link,.continue,#up):hover{border-color:currentColor}
 @keyframes nudge{0%,54%,100%{transform:translateY(0)}68%{transform:translateY(3px)}82%{transform:translateY(-1px)}}
 @keyframes liftPin{0%,50%,100%{transform:translateY(0)}65%,84%{transform:translateY(-2.3px)}75%{transform:translateY(-.4px)}}
 html:not(.still) .icon-visible:not(.maps-button) svg{animation:nudge 2.8s ease-in-out infinite}
 html:not(.still) .maps-button.icon-visible .pin{animation:liftPin 2.75s ease-in-out infinite}
-@media(orientation:landscape) and (max-height:540px){.pull-hint svg{height:21px}}

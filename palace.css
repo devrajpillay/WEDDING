@@ -3,8 +3,7 @@
 #manuscript {left:50%;right:auto;width:calc(var(--sheet)*.92);margin-left:calc(var(--sheet)*-.46)}
 .prologue {pointer-events:none;text-shadow:0 2px 13px #210803}
 .occasion {text-shadow:none;filter:drop-shadow(0 3px 6px #260702b3)}
-.pull-hint,.continue{left:50%;width:min(69%,320px);translate:-50% 0;text-shadow:0 1px 4px black,0 2px 10px #190304}
-.continue{display:grid;place-items:center}
+.continue{left:50%;width:min(69%,320px);translate:-50% 0;text-shadow:0 1px 4px black,0 2px 10px #190304;display:grid;place-items:center}
 #palace,.court,.court canvas,.shade{position:absolute;inset:0}
 #palace{z-index:-1;overflow:hidden}
 .court{background:#3b170e url('assets/durbar.webp') center/cover}
@@ -41,10 +40,6 @@
 .garland.east{left:auto;right:-2%;transform-origin:bottom right}
 .garland:before{content:"";position:absolute;inset:0;background:url('assets/blooms.webp') left bottom/contain no-repeat}
 .garland.east:before{transform:scaleX(-1)}
-#pause{position:absolute;top:max(5px,env(safe-area-inset-top));right:5px;z-index:2;width:44px;height:44px;display:grid;place-items:center}
-#pause:before{content:"";position:absolute;inset:6px;background:#21090591;border:1px solid #f5d48675;border-radius:50%}
-#pause:after{content:"";width:4px;height:11px;border-inline:2px solid;z-index:1}
-html.still #pause:after{width:0;height:0;border:6px solid transparent;border-left:9px solid;transform:translateX(4px)}
 #invocation .jaswand{position:relative;height:22%;aspect-ratio:1.18;max-width:52%;padding:0}
 #invocation .jaswand img{width:100%;height:100%;max-width:none;object-fit:contain;filter:drop-shadow(1px 5px 3px #55280455)}
 html:not(.still) .jaswand img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -53,7 +48,7 @@ html:not(.still) .jaswand:active img{transform:scale(.94)}
 @media(hover:hover){
   #pull:hover .pendant{filter:brightness(1.18) drop-shadow(0 7px 5px #391606aa)}
   html:not(.still) #pull:hover:not(:active) .pendant{translate:0 5px}
-  .pull-hint:hover,.continue:hover{color:#fff9e1}
+  .continue:hover{color:#fff9e1}
   html:not(.still) .jaswand:hover img{transform:perspective(320px) rotateX(13deg) rotateZ(-7deg) scale(1.12)}
 }
 .samai.east{transform:scaleX(-1)}

@@ -63,18 +63,14 @@ html:not(.still) .tied .tassel {animation:sway 3.4s ease-in-out infinite alterna
 @keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 .ribbon{height:calc(var(--axle)*1.86 + var(--distance));transform:none}
 .pendant{top:calc(var(--axle) - 26px)}
-.pull-hint,.continue{
-  position:absolute;left:12%;width:76%;top:max(75%,calc(53.8% + 128px));
-  min-height:48px;font-size:clamp(19px,5vw,25px);line-height:1.5;
+.continue{
+  position:absolute;left:12%;width:76%;top:85%;
+  min-height:48px;font-size:clamp(17px,4.5vw,23px);line-height:1.5;
 }
-.pull-hint{opacity:calc(1 - 3 * var(--progress))}
-.pull-hint small{display:block;font-size:.78em;color:#ffefd8}
-.continue{top:85%;font-size:clamp(17px,4.5vw,23px)}
 #retie,#lowerVeil{min-height:46px;margin:10px auto;font-size:16px;text-decoration:underline;text-underline-offset:4px}
-.tied:not(.held) :is(.pendant,.ribbon,.rod,#invocation,.pull-hint){transition:all .38s cubic-bezier(.22,.8,.26,1)}
+.tied:not(.held) :is(.pendant,.ribbon,.rod,#invocation){transition:all .38s cubic-bezier(.22,.8,.26,1)}
 .unfurled .prologue{opacity:0;transform:translateY(-90%);transition:all .38s}
 .unfurled #pull{opacity:0;transform:translateY(125px) rotate(9deg);transition:all .45s}
-.unfurled .pull-hint{opacity:0}
 .unfurled :is(#invocation,.rod){transition:clip-path 1.18s .18s cubic-bezier(.45,.01,.16,1),top 1.18s .18s cubic-bezier(.45,.01,.16,1)}
 html.still #fold *{transition:none!important}
 @media(max-width:899px){

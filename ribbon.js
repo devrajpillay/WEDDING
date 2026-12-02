@@ -89,7 +89,6 @@
   }
   pull.onpointerup = pull.onpointercancel = pull.onlostpointercapture = release;
   pull.onclick = e => { if (!ignoreClick || e.detail === 0) open(); };
-  silk.querySelector('.pull-hint').onclick = open;
   retie.hidden = false;
   retie.onclick = () => {
     if (location.hash) history.replaceState(history.state,'',location.pathname+location.search);

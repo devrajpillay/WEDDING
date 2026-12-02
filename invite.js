@@ -68,13 +68,12 @@
     still = pause;
     root.classList.toggle('still', pause);
     $('motion').textContent = pause ? 'ॲनिमेशन सुरू करा' : 'ॲनिमेशन थांबवा';
-    $("pause").setAttribute("aria-label", $("motion").textContent);
 
     if (pause) { entrance?.complete(); reveal?.complete(); }
   }
   setMotion(pref.matches);
   pref.addEventListener('change', e=>setMotion(e.matches));
-  $('pause').onclick = $('motion').onclick = () => setMotion(!still);
+  $('motion').onclick = () => setMotion(!still);
   if (window.Motion) {
     Motion.inView(".lettering", () => { if (!still) entrance = Motion.animate('.lettering > *',
       { opacity:[.15,1], transform:['translateY(13px)','translateY(0px)'] },
@@ -127,6 +126,6 @@ if ('IntersectionObserver' in window) {
   const icons = new IntersectionObserver(entries => {
     for (const entry of entries) entry.target.classList.toggle('icon-visible', entry.isIntersecting);
   });
-  document.querySelectorAll('.maps-button,.read,.schedule-link,.continue,.pull-hint,#up')
+  document.querySelectorAll('.maps-button,.read,.schedule-link,.continue,#up')
     .forEach(control => icons.observe(control));
 }
