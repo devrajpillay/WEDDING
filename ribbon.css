@@ -4,9 +4,12 @@ body{background-color:#380b13}
   --distance:0px;--progress:0;
   --sheet:min(100vw,max(360px,62vh),610px);
   --axle:calc(var(--sheet)*.114);
+  width:100%;margin:auto;color:#ffdfa2;
+}
+.opening-stage{
   position:relative;isolation:isolate;overflow:hidden;
-  width:var(--sheet);height:100vh;height:100svh;min-height:580px;
-  margin:auto;color:#ffdfa2;box-shadow:0 0 80px #1e030b;
+  height:100vh;height:100svh;min-height:580px;
+  box-shadow:0 0 80px #1e030b;
   background:#260c09;
 }
 @supports(height:1svh){#fold{--sheet:min(100vw,max(360px,62svh),610px)}}
@@ -73,9 +76,6 @@ html:not(.still) .tied .tassel {animation:sway 3.4s ease-in-out infinite alterna
 .unfurled #pull{opacity:0;transform:translateY(125px) rotate(9deg);transition:all .45s}
 .unfurled :is(#invocation,.rod){transition:clip-path 1.18s .18s cubic-bezier(.45,.01,.16,1),top 1.18s .18s cubic-bezier(.45,.01,.16,1)}
 html.still #fold *{transition:none!important}
-@media(max-width:899px){
-  html:not(.still) #fold:not([hidden]) ~ main .scene{animation-range:max(580px,100svh) calc(max(580px,100svh) + var(--w))}
-}
 .muhurat{position:relative;max-width:420px;margin:36px auto 24px;overflow:hidden;border:4px double #ddae67;border-radius:180px 180px 6px 6px}
 #occasion{
   position:relative;display:flex;flex-direction:column;justify-content:center;

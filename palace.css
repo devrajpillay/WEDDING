@@ -1,5 +1,4 @@
 /* The film fills the viewport. The printed scroll keeps its phone proportions. */
-#fold {width:100%}
 #manuscript {left:50%;right:auto;width:calc(var(--sheet)*.92);margin-left:calc(var(--sheet)*-.46)}
 .prologue {pointer-events:none;text-shadow:0 2px 13px #210803}
 .occasion {text-shadow:none;filter:drop-shadow(0 3px 6px #260702b3)}

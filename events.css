@@ -46,7 +46,8 @@
 }
 /* A short landscape viewport cannot fit a tall scroll beneath the names. */
 @media (orientation:landscape) and (max-height:540px) and (min-width:540px){
-  #fold{min-height:320px;--sheet:min(48vw,375px)}
+  #fold{--sheet:min(48vw,375px)}
+  .opening-stage{min-height:320px}
   .prologue{left:1%;right:51%;top:51%}
   #fold.tied #manuscript{left:73%;top:6%;bottom:46%}
   #pull{left:calc(73% - 42px);top:calc(32.88% - var(--axle)*.95)}

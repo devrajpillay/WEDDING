@@ -1,6 +1,7 @@
 (() => {
   const fold = document.querySelector('#fold');
-  const court = fold.querySelector('.court');
+  const stage = fold.querySelector('.opening-stage');
+  const court = stage.querySelector('.court');
   const canvas = court.querySelector('canvas');
   const narrow = matchMedia('(max-aspect-ratio:4/5)');
   const phone = matchMedia('(max-width: 700px), (pointer: coarse)').matches;
@@ -120,11 +121,11 @@
   };
   function aim(e) {
     targetX=max(-1,min(1,e.clientX/width*2-1));
-    targetY=max(-1,min(1,e.pageY/height*2-1));
+    targetY=max(-1,min(1,e.clientY/height*2-1));
   }
-  fold.addEventListener('pointermove',aim,{passive:true});
-  fold.addEventListener('pointerdown',aim,{passive:true});
-  fold.addEventListener('pointerleave',()=>{targetX=targetY=0});
+  stage.addEventListener('pointermove',aim,{passive:true});
+  stage.addEventListener('pointerdown',aim,{passive:true});
+  stage.addEventListener('pointerleave',()=>{targetX=targetY=0});
 
   function render(now){
     frame=requestAnimationFrame(render);
@@ -187,8 +188,8 @@
     const w=Math.floor(width*scale), h=Math.floor(height*scale);
     if(canvas.width!==w) canvas.width=w;
     if(canvas.height!==h) canvas.height=h;
-  }).observe(fold);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(fold);
+  }).observe(stage);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(stage);
   new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',sync);
 })();

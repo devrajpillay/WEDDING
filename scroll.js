@@ -23,7 +23,7 @@
       return;
     }
     lenis ??= new window.Lenis({
-      autoRaf: true, smoothWheel: true, syncTouch: false, lerp: .14,
+      autoRaf: true, smoothWheel: true, syncTouch: false, lerp: .13,
       anchors: false
     });
   }
@@ -70,7 +70,9 @@
     if (lenis) {
       interrupt();
       lenis.resize();
-      lenis.scrollTo(y, { duration: .85, easing: t => 1 - (1 - t) ** 3 });
+      const viewports = Math.abs(y - window.scrollY) / Math.max(1, window.innerHeight);
+      const duration = Math.min(1.05, .5 + viewports * .18);
+      lenis.scrollTo(y, { duration, easing: t => 1 - (1 - t) ** 3 });
     } else {
       nativeGlide = true;
       window.scrollTo({ top: y, behavior: 'smooth' });

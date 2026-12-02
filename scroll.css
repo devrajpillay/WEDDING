@@ -1,0 +1,56 @@
+@media (min-height:600px) and (prefers-reduced-motion:no-preference) {
+  :root { --opening-hold: min(22svh, 190px); }
+
+  /* The invitation moves over the opening during its brief hold. */
+  html:not(.still) #fold.unfurled::after {
+    content: "";
+    display: block;
+    height: var(--opening-hold);
+  }
+
+  html:not(.still) #fold.unfurled .opening-stage {
+    position: sticky;
+    top: 0;
+  }
+
+  html:not(.still) #fold.unfurled:not([hidden]) + main {
+    position: relative;
+    margin-block-start: calc(0px - var(--opening-hold));
+  }
+
+  @media (min-width:900px) {
+    html:not(.still) #fold.unfurled:not([hidden]) + main {
+      margin-block-start: calc(4vh - var(--opening-hold));
+    }
+  }
+
+  html:not(.still) #finale .vista {
+    position: sticky;
+    top: 0;
+  }
+
+  @media (max-width:599px) and (orientation:portrait) {
+    html:not(.still) #finale .vista {
+      top: max(0px, calc(100svh - 125vw - 120px));
+    }
+  }
+
+  html:not(.still) #goodwill {
+    position: relative;
+    background: var(--finale-surface);
+  }
+}
+
+@supports (overflow:clip) {
+  @media (min-height:520px) {
+    #events-title {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 1;
+      padding: .18em .35em .24em;
+      border-radius: 0 0 16px 16px;
+      background: #fff2dc;
+      box-shadow: 0 5px 14px #9451261a;
+    }
+  }
+}
