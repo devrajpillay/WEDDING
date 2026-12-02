@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#45121b">
+<title>शुभविवाह · विवाहपत्रिका</title>
+<link rel="preload" as="image" media="(min-aspect-ratio: 4/5)" href="assets/durbar.webp">
+<link rel="preload" as="image" media="(max-aspect-ratio: 4/5)" href="assets/durbar-phone.webp">
+<link rel="icon" href="assets/ganesh.svg">
+<link rel="preload" href="assets/fonts/tiro-devanagari-marathi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="scene.css">
+<link rel="stylesheet" href="ribbon.css">
+<link rel="stylesheet" href="palace.css">
+
+<link rel="stylesheet" href="diyas.css">
+<link rel="stylesheet" href="finale.css">
+<link rel="stylesheet" href="assets/lenis.css">
+<link rel="stylesheet" href="events.css">
+<link rel="stylesheet" href="phone.css" media="(max-width: 599px) and (orientation: portrait)">
+
+<script defer src="details.js"></script>
+<script defer src="assets/motion.js"></script>
+<script defer src="invite.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="petals.js"></script>
+<script defer src="ribbon.js"></script>
+<script defer src="palace.js"></script>
+
+<script defer src="diyas.js"></script>
+<script defer src="finale.js"></script>
+<script defer src="assets/lenis.min.js"></script>
+<script defer src="scroll.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="icon-calendar" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3.5" y="5" width="19" height="18" rx="3"/>
+  <path d="M8 3v4m10-4v4M3.5 10h19"/>
+  <path d="M13 20c-1.9-1.4-4-3.1-4-4.8a2.15 2.15 0 0 1 4-1.1 2.15 2.15 0 0 1 4 1.1c0 1.7-2.1 3.4-4 4.8Z"/>
+</symbol>
+<symbol id="icon-letter" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="2.5" y="5.5" width="21" height="15" rx="2.5"/>
+  <path d="m3.4 6.5 6 5.1m13.2-5.1-6 5.1M3.5 19.5l5.1-4.4m13.9 4.4-5.1-4.4"/>
+  <path d="M13 17c-1.9-1.4-4-3.1-4-4.8a2.15 2.15 0 0 1 4-1.1 2.15 2.15 0 0 1 4 1.1c0 1.7-2.1 3.4-4 4.8Z"/>
+</symbol>
+<symbol id="icon-down" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 7q5.2 2 9 7 3.8-5 9-7"/>
+  <path d="M6.5 14q3.7 1.8 6.5 5.5 2.8-3.7 6.5-5.5"/>
+</symbol>
+<symbol id="lotus" viewBox="0 0 72 45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+<path d="M36 40Q16 26 36 3Q56 26 36 40ZM36 35Q29 26 36 15Q43 26 36 35Z"/>
+<g id="leaf"><path d="M28 19Q23 11 16 10Q13 34 36 40Q16 42 3 23Q10 22 17 25M33 40Q20 46 10 37Q15 36 19 37"/></g>
+<use href="#leaf" transform="translate(72) scale(-1 1)"/>
+</symbol></defs></svg>
+<section id="fold" class="tied" aria-label="विवाहपत्रिका" hidden>
+  <div id="palace">
+    <div class="court"><canvas aria-hidden="true"></canvas></div>
+    <div class="shade"></div>
+    <button class="samai" aria-label="डावीकडील दिवा हलवा"><i></i></button>
+    <button class="samai east" aria-label="उजवीकडील दिवा हलवा"><i></i></button>
+    <div class="garland"></div><div class="garland east"></div>
+  </div>
+  <button type="button" id="pause" aria-label="ॲनिमेशन थांबवा"></button>
+
+  <div class="prologue">
+    <p>॥ ॐ गं गणपतये नमः ॥</p>
+    <p class="occasion">शुभविवाह</p>
+  </div>
+  <div class="reveal" aria-live="polite">
+    <div id="names" hidden>
+      <p>अंकित <i>&amp;</i> प्रणिता</p>
+      <p lang="en">Ankit <em>weds</em> Pranita</p>
+    </div>
+  </div>
+  <div id="manuscript">
+    <div id="invocation" inert>
+      <img src="assets/ganesh.svg" alt="">
+      <h2 tabindex="-1" id="morya"><span>गणपती</span> <span>बाप्पा</span> <span>मोरया</span></h2>
+      <button type="button" class="jaswand" aria-label="गणरायाला फुले अर्पण करा"><img src="assets/jaswand.webp" alt="लाल जास्वंद"></button>
+    </div>
+    <div class="rod upper"></div><div class="rod lower"></div>
+  </div>
+  <div id="silk">
+  <button id="pull" type="button" aria-label="पत्रिका उघडा" aria-controls="invocation" aria-expanded="false">
+    <span class="ribbon"></span>
+    <svg class="pendant" viewBox="0 0 84 149" aria-hidden="true">
+      <defs><linearGradient id="foil">
+        <stop stop-color="#975020"/><stop offset=".2" stop-color="#f8da81"/><stop offset=".42" stop-color="#bc762b"/><stop offset=".65" stop-color="#ffedaa"/><stop offset="1" stop-color="#a15a21"/>
+      </linearGradient></defs>
+      <g class="tassel" fill="url(#foil)">
+        <path d="M40 76h4v18h-4z"/><circle cx="42" cy="87" r="5"/>
+        <path d="M35 101Q35 91 42 91Q49 91 49 101L56 141Q42 149 28 141Z"/>
+        <path stroke="#92511c" opacity=".66" fill="none" d="M37 104L31 141M39 104L36 143M42 104V144M45 104L48 143M47 104L53 141"/>
+        <rect x="33" y="98" width="18" height="7" rx="3" stroke="#91501e"/>
+      </g>
+      <circle cx="42" cy="42" r="37" fill="url(#foil)" stroke="url(#foil)" stroke-width="7" stroke-dasharray="1 7" stroke-linecap="round"/>
+      <circle cx="42" cy="42" r="33" fill="#751e36" stroke="#885020" stroke-width="2"/>
+      <circle cx="42" cy="42" r="29" fill="none" stroke="#fbd989" stroke-dasharray="1 3" stroke-linecap="round"/>
+      <use href="#lotus" x="18" y="26" width="48" height="30"/>
+    </svg>
+  </button>
+  <button type="button" class="pull-hint" aria-label="रिबन खाली ओढा किंवा इथे टॅप करा" aria-controls="invocation">रिबन खाली ओढा<svg aria-hidden="true" viewBox="0 0 26 26"><use href="#icon-down"/></svg></button>
+  </div>
+  <a class="continue" href="#couple" aria-label="विवाहपत्रिका पाहा" title="विवाहपत्रिका पाहा" hidden><svg aria-hidden="true" viewBox="0 0 26 26"><use href="#icon-down"/></svg></a>
+</section>
+<script>
+  // Keep the portrait covered while deferred scripts load.
+  if (!location.hash || ['#top','#fold'].includes(location.hash)) {
+    const cover = document.getElementById('fold');
+    cover.hidden = false;
+    addEventListener('load', () => {
+      if (!document.getElementById('pull').onclick) cover.hidden = true;
+    }, {once:true});
+  }
+</script>
+<main id="couple">
+<header>
+<div class="cover">
+<div class="toran">
+<button class="bell left" aria-label="घंटा वाजवा" title="घंटा वाजवा"></button>
+<button class="bell right" aria-label="घंटा वाजवा" title="घंटा वाजवा"></button>
+</div>
+<div class="lettering">
+<img src="assets/ganesh.svg" alt="" class="ganesh">
+<p class="prayer">॥ ॐ गं गणपतये नमः ॥</p>
+<h1 aria-label="अंकित व प्रणिता"><span>अंकित</span><i aria-hidden="true">&amp;</i><span>प्रणिता</span></h1>
+<p class="english" lang="en">ANKIT <em>weds</em> PRANITA</p>
+<a href="#invite" class="read" aria-label="पत्रिका वाचा" title="पत्रिका वाचा"><svg aria-hidden="true" viewBox="0 0 26 26"><use href="#icon-letter"/></svg></a>
+</div>
+</div>
+<div class="scene"><img src="assets/ceremony-peshwai.webp" width="1122" height="1402" alt="मंडपात होमकुंडासमोर बसलेले वर अंकित आणि वधू प्रणिता"></div>
+</header>
+<div class="blessing">
+<button id="bless"><svg aria-hidden="true"><use href="#lotus"/></svg> फुले उधळा</button>
+<p id="thanks" role="status"></p>
+</div>
+<section id="invite" aria-label="सप्रेम निमंत्रण">
+<div class="letter" id="letter">
+<div class="ornament"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
+<h2 id="title" tabindex="-1">सप्रेम निमंत्रण</h2>
+<p id="message">आमच्या विवाहसोहळ्याला सहपरिवार या आणि आम्हाला आशीर्वाद द्या.</p>
+<p class="presence">तुमची उपस्थिती हीच आमच्यासाठी सर्वांत मोठी भेट!</p>
+<div class="muhurat">
+  <button id="veil" hidden aria-controls="occasion" aria-expanded="false">
+    <img src="assets/linked-hands.webp" alt="" width="675" height="1160" loading="lazy">
+    <span>शुभमुहूर्त<small>अंतरपाट उचला ↑</small></span>
+  </button>
+  <div id="occasion" tabindex="-1">
+    <img class="bird" src="assets/mor.svg" alt=""><img class="bird twin" src="assets/mor.svg" alt="">
+    <h3>शुभमुहूर्त</h3>
+    <p id="pending">विवाहाची तारीख लवकरच कळवू.</p>
+<div id="when" hidden><p id="date"></p><p id="time"></p></div>
+<div id="where" hidden><h3>विवाहस्थळ</h3><p id="venue"></p><p id="address"></p><a class="maps-button" id="map" target="_blank" rel="noopener noreferrer" aria-label="Google Maps वर विवाहस्थळ पाहा" title="Google Maps वर विवाहस्थळ पाहा"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none">
+        <path d="M4 22l9-3 10 3 9-3v10l-9 3-10-3-9 3z M13 19v10m10-7v10" stroke="#f7c77f" stroke-linejoin="round" stroke-width="1.6"/>
+        <path class="pin" fill-rule="evenodd" fill="#ffedbe" stroke="#71182b" stroke-width="1.1" d="M18 27C16 24 9 17 9 12a9 9 0 0 1 18 0c0 5-7 12-9 15ZM18 8.8a3 3 0 1 0 0 6 3 3 0 1 0 0-6Z"/>
+      </svg></a></div>
+    <button id="lowerVeil" hidden>अंतरपाट पुन्हा पाहा</button>
+  </div>
+</div>
+<a id="keepsake" href="assets/portrait-peshwai.webp" aria-label="अंकित व प्रणिता यांचे चित्र मोठे करून पाहा">
+  <img src="assets/portrait-peshwai.webp" loading="lazy" decoding="async" alt="अंकितच्या खांद्यावर डोके टेकवून हसणारी प्रणिता">
+  <span aria-hidden="true">⤢</span>
+</a>
+<p>आपले स्नेहांकित</p>
+<p class="sign">अंकित व प्रणिता</p>
+<a class="schedule-link" href="#events" aria-label="कार्यक्रम आणि विवाहस्थळ" title="कार्यक्रम आणि विवाहस्थळ"><svg aria-hidden="true" viewBox="0 0 26 26"><use href="#icon-calendar"/></svg></a>
+</div>
+</section>
+<div class="bond">
+  <div class="knot">
+    <img src="assets/bond.webp" alt="वधूवरांचे जोडलेले हात आणि वस्त्रांची गाठ" width="736" height="1104" loading="lazy">
+    <p>रेशीमगाठ</p>
+  </div>
+  <section id="diyas" hidden></section>
+</div>
+<section id="events" aria-labelledby="events-title">
+  <h2 id="events-title">मंगल कार्यक्रम</h2>
+  <ol>
+    <li>
+      <img src="assets/rings.webp" alt="" loading="lazy" width="240" height="240">
+      <div><h3>साखरपुडा</h3><p lang="en">Engagement Ceremony</p>
+      <time lang="en" data-key="engagement" datetime="2027-03-09">09 March 2027</time></div>
+    </li>
+    <li>
+      <img src="assets/haldi.webp" alt="" loading="lazy" width="240" height="240">
+      <div><h3>हळद</h3><p lang="en">Haldi Ceremony</p>
+      <time lang="en" data-key="haldi" datetime="2027-03-10">10 March 2027</time></div>
+    </li>
+    <li>
+      <img src="assets/kalash.webp" alt="" loading="lazy" width="240" height="240">
+      <div><h3>शुभविवाह</h3><p lang="en">Wedding Ceremony</p>
+      <time lang="en" data-key="date" datetime="2027-03-11">11 March 2027</time></div>
+      <a id="eventMap" class="maps-button" href="https://maps.app.goo.gl/KZ22s9HhgUyCmMMG7?g_st=aw" target="_blank" rel="noopener noreferrer" aria-label="Google Maps वर विवाहस्थळ पाहा" title="Google Maps वर विवाहस्थळ पाहा"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none">
+        <path d="M4 22l9-3 10 3 9-3v10l-9 3-10-3-9 3z M13 19v10m10-7v10" stroke="#f7c77f" stroke-linejoin="round" stroke-width="1.6"/>
+        <path class="pin" fill-rule="evenodd" fill="#ffedbe" stroke="#71182b" stroke-width="1.1" d="M18 27C16 24 9 17 9 12a9 9 0 0 1 18 0c0 5-7 12-9 15ZM18 8.8a3 3 0 1 0 0 6 3 3 0 1 0 0-6Z"/>
+      </svg></a>
+    </li>
+  </ol>
+</section>
+<section id="finale" aria-labelledby="mangal">
+  <div class="vista">
+    <div class="mandap">
+      <div class="dais">
+      <img id="terrace" src="assets/mandap.webp" alt="मोकळ्या आकाशाखाली फुलांचा मंडप आणि दोन्ही बाजूंना जमलेले पाहुणे" loading="lazy">
+      <div class="wedded"><img src="assets/newlyweds.webp" alt="हातात हात घेऊन उभे असलेले अंकित आणि प्रणिता" loading="lazy"></div>
+      </div>
+      <div class="aunt"><img src="assets/guest.webp" alt="" loading="lazy"></div>
+      <div class="uncle"><img src="assets/guest-man.webp" alt="" loading="lazy"></div>
+      <canvas id="akshata" aria-hidden="true"></canvas>
+    </div>
+    <h2 id="mangal">शुभमंगल सावधान!</h2>
+    <button id="toss" type="button" hidden>अक्षता उधळा</button>
+  </div>
+  <p id="goodwill" role="status">तुमच्या उपस्थितीने आमचा आनंद द्विगुणित होईल.</p>
+</section>
+<button type="button" id="retie" hidden>पत्रिका पुन्हा बांधा</button>
+<footer><button id="motion" type="button">ॲनिमेशन थांबवा</button><span aria-hidden="true">✦</span><a href="#top" id="up" aria-label="वर जा" title="वर जा"><svg aria-hidden="true" viewBox="0 0 26 26"><use href="#icon-down"/></svg></a></footer>
+</main>
+<dialog id="portraitView" aria-label="अंकित व प्रणिता">
+  <form method="dialog"><button aria-label="बंद करा">×</button></form>
+  <img alt="अंकित व प्रणिता">
+</dialog>
+</body></html>

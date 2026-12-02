@@ -1,0 +1,54 @@
+.scene { position: relative; }
+.scene > img { display: block; width: 100%; height: auto; }
+.scene .portrait, .scene .agni {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* The mask is opaque past the silhouette and softens into the painted
+   landscape and fabric. Its lower edge stops above the hands. */
+.scene .portrait {
+  top: 12%;
+  width: 50%;
+  height: 52%;
+  background-repeat: no-repeat;
+  background-size: 200% 192.3077%;
+  -webkit-mask-image: var(--portrait-mask);
+  mask-image: var(--portrait-mask);
+  animation: portrait-breath 6.3s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.scene .portrait-groom {
+  --portrait-mask:
+    radial-gradient(ellipse 33% 34% at 65% 35%, black 74%, transparent),
+    radial-gradient(ellipse 50% 32% at 50% 66%, black 53%, transparent);
+  --lean: 1.35deg;
+  left: 0;
+  background-position: left 25%;
+  transform-origin: 51% 80%;
+}
+.scene .portrait-bride {
+  --portrait-mask:
+    radial-gradient(ellipse 36% 32% at 41% 46%, black 73%, transparent),
+    radial-gradient(ellipse 45% 25% at 55% 71%, black 50%, transparent);
+  --lean: -1.7deg;
+  right: 0;
+  background-position: right 25%;
+  transform-origin: 55% 84%;
+  animation-duration: 5.45s;
+  animation-delay: -1.7s;
+}
+html:not(.still) .scene.scene-awake .portrait { animation-play-state: running; }
+@keyframes portrait-breath {
+  0%, 100% { transform: rotate(0) scaleY(1); }
+  37% { transform: rotate(calc(var(--lean) * 0.74)) scaleY(1.014); }
+  58% { transform: rotate(var(--lean)) scaleY(1.006); }
+}
+
+.scene .agni {
+  /* Origin of the ember bed in the painting: (535,1232). */
+  left: 27.68%;
+  width: 40%;
+  height: 36%;
+  top: 60.87%;
+}

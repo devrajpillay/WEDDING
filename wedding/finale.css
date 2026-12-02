@@ -1,0 +1,49 @@
+#veil img{object-position:50% 24%}
+#veil span{padding-top:26%;background:linear-gradient(transparent,#340912eb 75%)}
+@media(hover:hover){
+  html:not(.still) #veil img{transition:transform .75s ease}
+  html:not(.still) #veil:hover img{transform:scale(1.045)}
+}
+#finale{margin:12px auto 18px;scroll-margin-top:12px}
+.vista{
+  position:relative;isolation:isolate;overflow:hidden;margin:auto;
+  width:min(100%,max(400px,70svh),720px);aspect-ratio:4/5;
+  background:linear-gradient(#e0ebed,#fff5dc);box-shadow:0 10px 36px #85292126;
+}
+.mandap,.dais,#terrace,#akshata{position:absolute;inset:0;width:100%;height:100%}
+.mandap{transform-origin:50% 53%}
+#akshata{pointer-events:none}
+.wedded,.aunt{position:absolute}
+.wedded{top:56.4%;height:24%;left:49.3%;transform:translate(-50%,-100%)}
+.wedded:before,.wedded:after{
+  content:"";position:absolute;bottom:-3%;height:8%;left:-5%;width:110%;
+  background:radial-gradient(ellipse,#5636238c,transparent 70%);
+}
+.wedded:after{width:135%;height:12%;opacity:.45;transform:rotate(-3deg);z-index:-1}
+.aunt{left:-6%;bottom:-1%;width:51%}
+.uncle{position:absolute;right:-9%;bottom:-2%;width:49%}
+.wedded img,.aunt img,.uncle img{position:relative;display:block}
+.wedded img{height:100%;width:auto}
+.aunt img,.uncle img{width:100%;height:auto}
+.mandap .joint{position:absolute;inset:0;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
+.vista:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(#fff6dd77,transparent 19% 77%,#30121070);
+  box-shadow:inset 0 0 0 1px #d7a751;
+}
+#mangal{
+  position:absolute;z-index:1;inset:4% 0 auto;color:#771b2c;
+  margin:0;line-height:1.45;font-size:clamp(27px,min(8.2vw,5.8svh),52px);
+  text-shadow:0 1px 8px #fff4d3;
+}
+#toss{
+  position:absolute;z-index:1;bottom:4%;left:50%;transform:translateX(-50%);
+  white-space:nowrap;min-height:48px;padding:8px 22px;border:3px double #e4b564;
+  border-radius:45px;background:#71182b;color:#fff0c8;font-size:clamp(17px,4.4vw,21px);
+  box-shadow:0 5px 20px #25070775;
+}
+#toss:active,#toss:hover{background:#92243e}
+#goodwill{font-size:clamp(18px,4.7vw,24px);padding:24px 9% 0;line-height:1.55;text-wrap:balance}
+.dais{transform:scale(1.09);transform-origin:50% 53%}
+.wedded{filter:drop-shadow(1px 1px 2px #44240230)}
+.vista .arm,.vista .pivot{position:absolute;inset:0}

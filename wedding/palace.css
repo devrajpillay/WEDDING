@@ -1,0 +1,67 @@
+/* The film fills the viewport. The printed scroll keeps its phone proportions. */
+#fold {width:100%}
+#manuscript {left:50%;right:auto;width:calc(var(--sheet)*.92);margin-left:calc(var(--sheet)*-.46)}
+.prologue {pointer-events:none;text-shadow:0 2px 13px #210803}
+.occasion {text-shadow:none;filter:drop-shadow(0 3px 6px #260702b3)}
+.pull-hint,.continue{left:50%;width:min(69%,320px);translate:-50% 0;text-shadow:0 1px 4px black,0 2px 10px #190304}
+.continue{display:grid;place-items:center}
+#palace,.court,.court canvas,.shade{position:absolute;inset:0}
+#palace{z-index:-1;overflow:hidden}
+.court{background:#3b170e url('assets/durbar.webp') center/cover}
+.court canvas{width:100%;height:100%}
+.shade{
+  background:radial-gradient(ellipse calc(var(--sheet)*.67) 34% at 50% 31%,#28050bdd 0%,#260508aa 48%,transparent),
+    radial-gradient(ellipse calc(var(--sheet)*.54) 21% at 50% 83%,#26060bd9,transparent),
+    linear-gradient(transparent 61%,#1b080345);
+  pointer-events:none;
+}
+.samai{
+  --size:clamp(47px,min(14vw,12vh),120px);
+  position:absolute;left:11%;bottom:74%;width:var(--size);aspect-ratio:1/3;
+  margin-left:calc(var(--size)*-.5);padding:0;transform-origin:50% top;
+  background:url('assets/samai.webp') center/100% 100% no-repeat;
+  -webkit-tap-highlight-color:transparent;
+}
+.samai.east{left:89%}
+.samai:before{content:"";position:absolute;bottom:99.5%;height:30vh;width:4%;left:48%;background:linear-gradient(90deg,#714013,#ffda85,#784218)}
+.samai:after{
+  content:"";position:absolute;inset:46% -96% -2% -8%;pointer-events:none;
+  background:radial-gradient(ellipse,#ffbd4d85,#ff811830 40%,transparent 70%);mix-blend-mode:screen;
+}
+.samai i{
+  position:absolute;left:89.15%;bottom:18.8%;width:9%;height:9%;transform-origin:center bottom;
+  background:radial-gradient(ellipse at bottom,#ff9e12,#ffffda 43%,#ffdf7a 68%,#f38716);
+  box-shadow:0 0 6px #fff293,0 0 14px 5px #ff8718;
+  border-radius:65% 35% 50% 50% / 76% 71% 29% 24%;
+}
+.garland{
+  position:absolute;bottom:-2%;left:-2%;width:min(42vw,38vh);aspect-ratio:1;
+  pointer-events:none;transform-origin:bottom left;
+}
+.garland.east{left:auto;right:-2%;transform-origin:bottom right}
+.garland:before{content:"";position:absolute;inset:0;background:url('assets/blooms.webp') left bottom/contain no-repeat}
+.garland.east:before{transform:scaleX(-1)}
+#pause{position:absolute;top:max(5px,env(safe-area-inset-top));right:5px;z-index:2;width:44px;height:44px;display:grid;place-items:center}
+#pause:before{content:"";position:absolute;inset:6px;background:#21090591;border:1px solid #f5d48675;border-radius:50%}
+#pause:after{content:"";width:4px;height:11px;border-inline:2px solid;z-index:1}
+html.still #pause:after{width:0;height:0;border:6px solid transparent;border-left:9px solid;transform:translateX(4px)}
+#invocation .jaswand{position:relative;height:22%;aspect-ratio:1.18;max-width:52%;padding:0}
+#invocation .jaswand img{width:100%;height:100%;max-width:none;object-fit:contain;filter:drop-shadow(1px 5px 3px #55280455)}
+html:not(.still) .jaswand img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+html:not(.still) .jaswand:active img{transform:scale(.94)}
+#pull:focus-visible .pendant,#pull:active .pendant{filter:brightness(1.2) drop-shadow(0 6px 5px #32120699)}
+@media(hover:hover){
+  #pull:hover .pendant{filter:brightness(1.18) drop-shadow(0 7px 5px #391606aa)}
+  html:not(.still) #pull:hover:not(:active) .pendant{translate:0 5px}
+  .pull-hint:hover,.continue:hover{color:#fff9e1}
+  html:not(.still) .jaswand:hover img{transform:perspective(320px) rotateX(13deg) rotateZ(-7deg) scale(1.12)}
+}
+.samai.east{transform:scaleX(-1)}
+@media(max-aspect-ratio:4/5){.court{background-image:url('assets/durbar-phone.webp')}}
+#manuscript{pointer-events:none}
+.unfurled .jaswand{pointer-events:auto}
+.samai{bottom:78%}
+html.still .bright{filter:brightness(1.22) drop-shadow(0 0 10px #ffcd61)}
+@media(max-aspect-ratio:4/5) and (min-aspect-ratio:6/13){
+  .court{background-size:100% max(100%,156vw)}
+}

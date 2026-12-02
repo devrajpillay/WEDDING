@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="110" height="165" viewBox="0 0 110 165" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>Paithani peacock in gold</title>
+<defs>
+  <linearGradient id="zari" gradientUnits="userSpaceOnUse" x1="17" y1="15" x2="94" y2="145">
+    <stop stop-color="#bd8235"/>
+    <stop offset=".25" stop-color="#ffe6a0"/>
+    <stop offset=".4" stop-color="#ce893c"/>
+    <stop offset=".52" stop-color="#fff0b2"/>
+    <stop offset=".74" stop-color="#ce9242"/>
+    <stop offset=".9" stop-color="#ffe6a4"/>
+    <stop offset="1" stop-color="#cc9040"/>
+  </linearGradient>
+  <linearGradient id="thread" x2=".72" y2="1">
+    <stop stop-color="#fff0af"/><stop offset=".53" stop-color="#daa049"/><stop offset="1" stop-color="#ffe7a0"/>
+  </linearGradient>
+  <g id="plume">
+    <path d="M0-14C-1-8-7-5-7 1Q-7 8 0 10Q7 8 7 1C7-5 1-8 0-14Z" fill="url(#thread)"/>
+    <path d="M0-7C-7 .4-5.4 6.6 0 6.6S7 .4 0-7" fill="#164333"/>
+    <path d="M0-2.7Q-4.7 2.8 0 4Q4.7 2.8 0-2.7" fill="#ffdf87"/>
+  </g>
+  <path id="leaf" fill="url(#thread)" fill-rule="evenodd" d="M0 0Q-10-10 0-20Q10-9 0 0ZM0-2Q-1.7-6 0-15Q1-7 0-2Z"/>
+  <g id="crown">
+    <path d="M0 0Q-3-6 0-14" stroke="#edc16e" stroke-width="1.3"/>
+    <path d="M0-10Q-6-15 0-19Q6-15 0-10" fill="url(#thread)"/>
+  </g>
+</defs>
+<!-- flowering branch -->
+<g stroke="url(#zari)">
+  <path stroke-width="2.4" d="M37 112C53 90 95 110 99 81"/>
+  <path stroke-width="1.3" d="M62 101C84 100 91 112 89 126S73 139 76 130Q78 127 80 131M86 111Q93 108 97 107M89 124Q94 121 99 123"/>
+</g>
+<use xlink:href="#leaf" transform="translate(91 94)rotate(-18)scale(.72)"/>
+<use xlink:href="#leaf" transform="translate(92 95)rotate(67)scale(.78)"/>
+<use xlink:href="#leaf" transform="translate(98 85)rotate(13)scale(.86)"/>
+<use xlink:href="#leaf" transform="translate(89 109)rotate(74)scale(.87)"/>
+<use xlink:href="#leaf" transform="translate(86 113)rotate(-108)scale(.84)"/>
+<use xlink:href="#leaf" transform="translate(91 123)rotate(111)scale(.75)"/>
+<use xlink:href="#leaf" transform="translate(88 132)rotate(162)scale(.68)"/>
+<!-- legs and toes -->
+<path d="M57 81L55 88L61 99L56 103M61 99Q67 98 67 103M62 99L64 104M71 79L69 86L76 98L72 101M76 98Q82 96 83 100M77 98L80 102" stroke="url(#zari)" stroke-width="2"/>
+<!-- paisley train -->
+<path fill="#133e32" fill-opacity=".57" stroke="url(#zari)" stroke-width="2" d="M55 55C28 48 3 75 3 106C3 140 26 163 51 161C74 159 76 135 61 130C54 127 49 133 53 139C45 137 27 107 47 85L58 76Z"/>
+<g stroke="url(#zari)" stroke-width="1.25">
+  <path d="M42 58Q23 63 14 87M34 70C18 91 16 128 52 150C64 157 72 137 58 136M7 98Q4 119 18 137M26 80Q25 99 32 120M10 99C10 114 14 125 19 132M30 143Q39 156 51 157M36 96Q35 126 47 135"/>
+</g>
+<g fill="url(#zari)">
+  <path d="M10 83Q17 63 36 60Q22 65 10 83M10 124Q13 141 35 153Q17 138 10 124M39 128Q55 149 58 139Q54 137 57 135Q64 132 63 141Q60 154 39 128"/>
+</g>
+<use xlink:href="#plume" transform="translate(15 90)rotate(24)"/>
+<use xlink:href="#plume" transform="translate(17 116)rotate(-10)"/>
+<use xlink:href="#plume" transform="translate(32 98)rotate(12)scale(.9)"/>
+<use xlink:href="#plume" transform="translate(34 123)rotate(-18)scale(.79)"/>
+<use xlink:href="#plume" transform="translate(31 139)rotate(-45)"/>
+<use xlink:href="#plume" transform="translate(49 152)rotate(-63)scale(.8)"/>
+<!-- head and arched neck -->
+<g transform="translate(78 21)">
+  <use xlink:href="#crown" transform="rotate(-69)"/>
+  <use xlink:href="#crown" transform="rotate(-40)"/>
+  <use xlink:href="#crown" transform="rotate(-11)"/>
+  <use xlink:href="#crown" transform="rotate(18)"/>
+</g>
+<path fill="url(#zari)" d="M30 77C35 61 51 47 72 56C78 48 60 38 71 24C78 15 90 18 94 25Q103 27 105 34Q98 30 91 32Q85 36 79 32C76 43 96 49 91 67C85 88 53 88 30 77Z"/>
+<path fill="#174431" d="M73 27Q83 19 92 27Q87 33 81 29ZM76 31C68 43 92 52 82 70C90 52 62 41 76 31Z"/>
+<circle cx="85.6" cy="26.8" r="1.45" fill="#ffe095"/>
+<path stroke="#815127" stroke-width=".94" d="M94 26L92 31M94 29L100 30M79 37Q86 51 88 56M88 58Q89 74 73 79"/>
+<!-- fan engraved wing -->
+<path fill="#183e2e" stroke="url(#zari)" stroke-width="2" d="M24 84C38 68 38 46 65 51C84 55 80 73 61 78C48 82 35 78 24 84Z"/>
+<path stroke="url(#zari)" stroke-width="1.55" d="M33 78Q51 62 65 62M38 69Q46 54 57 55M42 66L54 61M43 74Q51 75 60 73M51 69L59 69"/>
+<use xlink:href="#plume" transform="translate(65 63)rotate(-105)scale(.93)"/>
+<path stroke="#ffd782" stroke-width="1.4" stroke-dasharray=".15 2.7" d="M55 53C79 51 82 73 55 77"/>
+</svg>

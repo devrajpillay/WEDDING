@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<g id="b" transform="translate(24 24)" fill="none" stroke="#ffd588" opacity=".17"><path d="M0 -10Q-5 -4 0 2Q5 -4 0 -10M0 5Q-7 4 -7 -3Q-2 -2 0 5Q7 4 7 -3Q2 -2 0 5"/><circle cy="8" r="1" fill="#ffd588"/></g><use href="#b" x="48" y="48"/></svg>
