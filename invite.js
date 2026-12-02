@@ -112,15 +112,6 @@
   };
 })();
 
-const viewer = document.getElementById('portraitView');
-document.getElementById('keepsake').onclick = event => {
-  if (!viewer.showModal || event.metaKey || event.ctrlKey) return;
-  event.preventDefault();
-  viewer.querySelector('img').src = event.currentTarget.href;
-  viewer.showModal();
-};
-viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
-
 // Animate only the small symbols in view, keeping touch targets stationary.
 if ('IntersectionObserver' in window) {
   const icons = new IntersectionObserver(entries => {

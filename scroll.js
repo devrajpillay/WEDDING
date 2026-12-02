@@ -1,7 +1,6 @@
 (() => {
   const root = document.documentElement;
   const fold = document.getElementById('fold');
-  const portrait = document.getElementById('portraitView');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const pointer = matchMedia('(any-pointer: fine)');
   const animated = () => !reduced.matches && !root.classList.contains('still');
@@ -10,7 +9,7 @@
 
   function sync() {
     const tied = fold.classList.contains('tied') && !fold.hidden;
-    if (nativeGlide && (!animated() || tied || portrait.open)) {
+    if (nativeGlide && (!animated() || tied)) {
       window.scrollTo({ top: window.scrollY, behavior: 'instant' });
       nativeGlide = false;
     }
@@ -25,16 +24,13 @@
     }
     lenis ??= new window.Lenis({
       autoRaf: true, smoothWheel: true, syncTouch: false, lerp: .14,
-      anchors: false, prevent: node => node === portrait
+      anchors: false
     });
-    if (portrait.open) lenis.stop();
-    else lenis.start();
   }
 
   const changes = new MutationObserver(sync);
   changes.observe(root, { attributes: true, attributeFilter: ['class'] });
   changes.observe(fold, { attributes: true, attributeFilter: ['class', 'hidden'] });
-  changes.observe(portrait, { attributes: true, attributeFilter: ['open'] });
   reduced.addEventListener('change', sync);
   pointer.addEventListener('change', sync);
   window.addEventListener('scrollend', () => { nativeGlide = false; });
@@ -44,7 +40,7 @@
   function interrupt() {
     if (lenis?.isScrolling !== 'smooth') return;
     lenis.stop();
-    if (!portrait.open) lenis.start();
+    lenis.start();
   }
   window.addEventListener('popstate', interrupt);
   window.addEventListener('hashchange', interrupt);
@@ -54,7 +50,7 @@
 
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
-    if (!link || !animated() || portrait.open || event.defaultPrevented || event.button !== 0 ||
+    if (!link || !animated() || event.defaultPrevented || event.button !== 0 ||
         event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.target) return;
 
     const top = link.hash === '#top';

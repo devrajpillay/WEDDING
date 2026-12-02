@@ -83,22 +83,6 @@ footer a, footer button{display:grid;place-items:center;min-height:44px;padding:
     @keyframes approach{to{transform:scale(1.065)}}
   }
 }
-#keepsake {
-  display:block; position:relative; width:min(86%,270px); margin:32px auto 22px;
-  border:1px solid #deb87a; padding:5px; border-radius:180px 180px 6px 6px;
-  cursor:zoom-in;
-}
-#keepsake img {display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:inherit}
-#keepsake span,#portraitView button {
-  position:absolute;right:10px;bottom:10px;width:36px;height:36px;
-  display:grid;place-items:center;border-radius:50%;border:1px solid #deb87a;
-  background:#541628e6;color:#fff;font:23px/1 Georgia,serif;
-}
-#portraitView {padding:0;max-width:94vw;max-height:94dvh;border:1px solid #deb87a;background:#541628}
-#portraitView::backdrop {background:#200913e8}
-#portraitView img {display:block;max-width:92vw;max-height:90vh;max-height:90dvh}
-#portraitView button {top:10px;bottom:auto;width:44px;height:44px;font-size:28px}
-html:has(#portraitView[open]) {overflow:hidden}
 /* Gotu's long horizontal strokes need more space beside the bells and ampersand. */
 [data-font=gotu] .prayer{font-size:calc(var(--w)*.064)}
 [data-font=gotu] h1{font-size:calc(var(--w)*.128);line-height:1.5}

@@ -76,7 +76,7 @@ html.still #fold *{transition:none!important}
 @media(max-width:899px){
   html:not(.still) #fold:not([hidden]) ~ main .scene{animation-range:max(580px,100svh) calc(max(580px,100svh) + var(--w))}
 }
-.muhurat{position:relative;max-width:420px;margin:36px auto 0;overflow:hidden;border:4px double #ddae67;border-radius:180px 180px 6px 6px}
+.muhurat{position:relative;max-width:420px;margin:36px auto 24px;overflow:hidden;border:4px double #ddae67;border-radius:180px 180px 6px 6px}
 #occasion{
   position:relative;display:flex;flex-direction:column;justify-content:center;
   min-height:clamp(350px,104vw,520px);padding:112px 7% 25px;outline:none;
