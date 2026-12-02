@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="32" viewBox="0 0 240 32">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="0" y1="3" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a9691f"/>
+      <stop offset=".27" stop-color="#edc779"/>
+      <stop offset=".58" stop-color="#bd8435"/>
+      <stop offset=".85" stop-color="#dbac55"/>
+      <stop offset="1" stop-color="#b57d32"/>
+    </linearGradient>
+    <g id="vine">
+      <path d="M12 16h25c15 0 17-6 27-6s13 11 27 11q7 0 11-4M48 16c15 9 31-8 43-8 9 0 8 10 2 9q-4-1-2-4"/>
+      <path d="M46 15q5-7 10-6-2 5-10 6Zm31 2q1 7 8 8-1-4-8-8ZM10 16l4-1.5 4 1.5-4 1.5Z" fill="url(#gold)" stroke-width=".55"/>
+      <g fill="url(#gold)" stroke="none">
+        <circle cx="5" cy="16" r="1.55"/>
+        <circle cx="42" cy="19" r="1"/>
+        <circle cx="64" cy="14" r="1.3"/>
+        <circle cx="85.5" cy="14" r="1"/>
+        <circle cx="91.5" cy="13" r="1.35"/>
+      </g>
+      <path d="M116 12q-2-3-6-4 0 10 10 14-7-7-16-8 5 10 16 8-5 5-11 2"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="url(#gold)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.28">
+    <use xlink:href="#vine"/>
+    <use xlink:href="#vine" transform="translate(240) scale(-1 1)"/>
+    <path d="M120 22q-9-9 0-17 9 8 0 17Z"/>
+    <path d="M120 19q-3-4 0-8 3 4 0 8Zm0 5 2 2.5-2 3-2-3Z" fill="url(#gold)" stroke-width=".65"/>
+    <circle fill="url(#gold)" stroke="none" cx="120" cy="2" r="1.15"/>
+  </g>
+</svg>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ankit &amp; Pranita · Phone preview</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 45% 30%, #732d41, #401422 60%, #230e16);
+      color: #ffebc3;
+      font: 1rem/1.4 system-ui, sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: .075;
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.63' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    main {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 18rem;
+      overflow: hidden;
+      padding: clamp(12px, 3vh, 32px) 16px;
+    }
+    #stage { position: relative; flex: 1 }
+    .phone {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 414px; height: 868px;
+      transform: translate(-50%, -50%) scale(var(--scale, 0));
+      padding: 12px;
+      border-radius: 45px;
+      background: linear-gradient(125deg, #795239, #f1d4a3 9%, #5c4532 25%, #cea776 52%, #684735 79%, #edc893 92%, #745647);
+      box-shadow: inset 0 0 2px 1px #edd092, 0 24px 55px #18090ea1, 0 4px 9px #18090e80;
+    }
+    .phone::before {
+      content: "";
+      position: absolute; inset: 4px;
+      border-radius: 41px;
+      background: #100d10;
+      box-shadow: 0 0 2px 1px #503731;
+    }
+    .phone::after {
+      content: "";
+      position: absolute;
+      top: 7px; left: 45%;
+      width: 10%; height: 2px;
+      border-radius: 4px;
+      background: #3b3030;
+    }
+    iframe {
+      position: relative;
+      display: block;
+      border: 0; border-radius: 33px;
+      width: 390px; height: 844px;
+      background: #45121b;
+    }
+    nav {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      top: 50%; left: calc(50% + var(--half, 207px) + clamp(16px, 3vw, 56px));
+      transform: translateY(-50%);
+    }
+    button {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding: .5rem;
+      min-height: 44px;
+      border: 0;
+      border-radius: .4rem;
+      color: #edcec3;
+      font: inherit;
+      font-size: .88rem;
+      background: transparent;
+      cursor: pointer;
+    }
+    button::before {
+      content: "";
+      width: 7px; height: 7px;
+      border: 1px solid #cf986f;
+      transform: rotate(45deg);
+    }
+    button:hover, button[aria-current] { color: #ffebb3 }
+    button[aria-current]::before { background: #ffdb89; border-color: #ffdb89 }
+    button:focus-visible { outline: 2px solid #ffdb89 }
+    noscript a { color: inherit }
+    @media (max-width: 47rem) {
+      nav { position: static; transform: none; margin-top: 8px; flex-flow: row wrap; justify-content: center }
+      button { gap: .35rem; font-size: .8rem }
+      button::before { width: 4px; height: 4px }
+    }
+  </style>
+</head>
+<body>
+  <noscript><a href="./index.html">Open the invitation</a></noscript>
+  <main aria-label="Phone preview">
+    <div id="stage">
+      <div class="phone">
+        <iframe id="invitation" title="Ankit and Pranita’s wedding invitation" width="390" height="844"></iframe>
+      </div>
+    </div>
+    <nav aria-label="Preview a section">
+      <button value="fold">Opening</button>
+      <button value="couple">Couple</button>
+      <button value="invite">Invitation</button>
+      <button value="events">Schedule</button>
+      <button value="finale">Finale</button>
+    </nav>
+  </main>
+  <script>
+    (() => {
+      const link = new URL('./index.html', location.href);
+      link.search = location.search;
+      link.hash = location.hash;
+      if (matchMedia('(pointer: coarse) and (max-width: 600px), (pointer: coarse) and (max-height: 500px)').matches) {
+        location.replace(link.href);
+        return;
+      }
+      const stage = document.getElementById('stage');
+      const frame = document.getElementById('invitation');
+      const buttons = [...document.querySelectorAll('nav button')];
+      function fit() {
+        const scale = Math.min(stage.clientHeight / 868, stage.clientWidth / 414, 1);
+        stage.style.setProperty('--scale', scale);
+        stage.parentElement.style.setProperty('--half', (207 * scale) + 'px');
+      }
+      fit();
+      new ResizeObserver(fit).observe(stage);
+
+      let views = 0;
+      function mark(selected) {
+        for (const button of buttons) {
+          if (button === selected) button.setAttribute('aria-current', 'location');
+          else button.removeAttribute('aria-current');
+        }
+      }
+      function show(button) {
+        mark(button);
+        // A fresh document also restores the tied ribbon on repeat visits.
+        link.searchParams.set('view', ++views);
+        link.hash = button.value;
+        frame.src = link.href;
+      }
+      frame.addEventListener('load', () => {
+        const doc = frame.contentDocument;
+        if (!doc?.getElementById('fold')) return;
+        const track = () => {
+          let current = buttons[0];
+          for (const button of buttons) {
+            const box = doc.getElementById(button.value)?.getBoundingClientRect();
+            if (box?.height && box.top < 180) current = button;
+          }
+          if (!current.hasAttribute('aria-current')) mark(current);
+        };
+        doc.addEventListener('scroll', track, { passive: true });
+        track();
+      });
+      for (const button of buttons) button.onclick = () => show(button);
+      show(buttons.find(button => '#' + button.value === location.hash) || buttons[0]);
+    })();
+  </script>
+</body>
+</html>
