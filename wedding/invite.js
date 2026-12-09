@@ -73,6 +73,7 @@
     if (pause) { entrance?.complete(); reveal?.complete(); }
   }
   setMotion(pref.matches);
+  window.startWeddingCountdown?.(details);
   pref.addEventListener('change', e=>setMotion(e.matches));
   $('pause').onclick = $('motion').onclick = () => setMotion(!still);
   if (window.Motion) {
