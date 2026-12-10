@@ -9,10 +9,68 @@
       document.dispatchEvent(new CustomEvent('petal-shower',{detail:{x:left+width/2,y:Math.min(innerHeight,top+height*.84),spread:width,sides:true}}));
   };
 
+  function bindPull(button, { dragTarget, threshold, stretch, activate }) {
+    let gesture, ignoreClick = false;
+    button.onpointerdown = event => {
+      if (!event.isPrimary || event.button !== 0 || gesture) return;
+      gesture = { id:event.pointerId, x:event.clientX, y:event.clientY };
+      ignoreClick = false;
+      button.setPointerCapture(event.pointerId);
+      dragTarget.classList.add('held');
+    };
+    button.onpointermove = event => {
+      if (gesture?.id !== event.pointerId) return;
+      const dy = event.clientY - gesture.y;
+      if (Math.abs(dy) > 9 || Math.abs(event.clientX - gesture.x) > 9) ignoreClick = true;
+      stretch(dy);
+    };
+    function release(event) {
+      if (gesture?.id !== event.pointerId) return;
+      const dy = event.clientY - gesture.y;
+      const released = event.type === 'pointerup';
+      ignoreClick ||= !released || Math.abs(dy) > 9 || Math.abs(event.clientX - gesture.x) > 9;
+      gesture = null;
+      dragTarget.classList.remove('held');
+      if (released && dy >= threshold) activate();
+      else stretch(0);
+    }
+    button.onpointerup = button.onpointercancel = button.onlostpointercapture = release;
+    button.onclick = event => { if (!ignoreClick || event.detail === 0) activate(); };
+  }
+
   // A plain, readable invitation remains available without the enhancements.
   get('pending').hidden = Boolean(get('date').textContent);
   if (!('inert' in paper) || !window.PointerEvent) return;
   const veil=get('veil'), occasion=get('occasion'), lower=get('lowerVeil');
+  const locationPull = get('location-pull'), locationDetails = get('location-details');
+  if (!get('where').hidden) {
+    function resetLocation() {
+      locationPull.hidden = false;
+      locationPull.setAttribute('aria-expanded', 'false');
+      locationPull.style.removeProperty('--rope-pull');
+      locationDetails.hidden = true;
+    }
+    function showLocation() {
+      if (!locationDetails.hidden) return;
+      locationPull.setAttribute('aria-expanded', 'true');
+      locationDetails.hidden = false;
+      locationPull.hidden = true;
+      get('map').focus({ preventScroll: true });
+      if (!still() && window.Motion) {
+        Motion.animate(locationDetails,
+          { opacity:[0,1], transform:['translateY(-10px)','translateY(0)'] },
+          { duration:.48, ease:'easeOut' });
+      }
+    }
+    bindPull(locationPull, {
+      dragTarget: locationPull,
+      threshold: 36,
+      stretch: distance => locationPull.style.setProperty('--rope-pull', Math.max(0, Math.min(42, distance)) + 'px'),
+      activate: showLocation
+    });
+    resetLocation();
+    lower.addEventListener('click', resetLocation);
+  }
   function coverDate(closed) {
     veil.setAttribute('aria-expanded', !closed);
     veil.parentElement.classList.toggle('veiled', closed);
@@ -35,7 +93,7 @@
 
   const sealedTitle = document.title;
   const names = get('names');
-  let gesture, ignoreClick = false, timer, flourish, sequence = 0;
+  let timer, flourish, sequence = 0;
   function stretch(dy) {
     const length = Math.max(0, Math.min(95, dy));
     fold.style.setProperty('--distance', length+'px');
@@ -51,7 +109,6 @@
     fold.hidden = silk.hidden = silk.inert = false;
     paper.inert = next.hidden = true;
     pull.setAttribute('aria-expanded','false');
-    ignoreClick = false;
     stretch(0);
   }
   function open() {
@@ -83,31 +140,7 @@
         {delay:Motion.stagger(.105,{startDelay:.55}),duration:.55,ease:'easeOut'});
     }
   }
-  pull.onpointerdown = e => {
-    if (!e.isPrimary || e.button !== 0 || gesture) return;
-    gesture = {id:e.pointerId,x:e.clientX,y:e.clientY};
-    ignoreClick = false;
-    pull.setPointerCapture(e.pointerId);
-    fold.classList.add('held');
-  };
-  pull.onpointermove = e => {
-    if (gesture?.id !== e.pointerId) return;
-    const dy = e.clientY-gesture.y;
-    if (Math.abs(dy)>9 || Math.abs(e.clientX-gesture.x)>9) ignoreClick = true;
-    stretch(dy);
-  };
-  function release(e) {
-    if (gesture?.id !== e.pointerId) return;
-    const dy = e.clientY-gesture.y;
-    const released = e.type === 'pointerup';
-    ignoreClick ||= !released || Math.abs(dy)>9 || Math.abs(e.clientX-gesture.x)>9;
-    gesture = null;
-    fold.classList.remove('held');
-    if (released && dy >= 58) open();
-    else stretch(0);
-  }
-  pull.onpointerup = pull.onpointercancel = pull.onlostpointercapture = release;
-  pull.onclick = e => { if (!ignoreClick || e.detail === 0) open(); };
+  bindPull(pull, { dragTarget:fold, threshold:58, stretch, activate:open });
   retie.hidden = false;
   retie.onclick = () => {
     if (location.hash) history.replaceState(history.state,'',location.pathname+location.search);

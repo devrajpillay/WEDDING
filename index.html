@@ -154,10 +154,21 @@
     <h3>शुभमुहूर्त</h3>
     <p id="pending">विवाहाची तारीख लवकरच कळवू.</p>
 <div id="when" hidden><p id="date"></p><p id="time"></p></div>
-<div id="where" hidden><h3>विवाहस्थळ</h3><p id="venue"></p><p id="address"></p><a class="maps-button" id="map" target="_blank" rel="noopener noreferrer" aria-label="Google Maps वर विवाहस्थळ पाहा" title="Google Maps वर विवाहस्थळ पाहा"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none">
+    <div id="where" hidden>
+      <h3>विवाहस्थळ</h3>
+      <button id="location-pull" type="button" aria-label="विवाहस्थळ पाहण्यासाठी दोरी ओढा" aria-controls="location-details" aria-expanded="false" hidden>
+        <span class="location-cord" aria-hidden="true"><span class="location-tassel"></span></span>
+        <span class="location-pull-label">दोरी ओढा</span>
+      </button>
+      <div id="location-details">
+        <p id="venue"></p>
+        <p id="address"></p>
+        <a class="maps-button" id="map" target="_blank" rel="noopener noreferrer" aria-label="Google Maps वर विवाहस्थळ पाहा" title="Google Maps वर विवाहस्थळ पाहा"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none">
         <path d="M4 22l9-3 10 3 9-3v10l-9 3-10-3-9 3z M13 19v10m10-7v10" stroke="#f7c77f" stroke-linejoin="round" stroke-width="1.6"/>
         <path class="pin" fill-rule="evenodd" fill="#ffedbe" stroke="#71182b" stroke-width="1.1" d="M18 27C16 24 9 17 9 12a9 9 0 0 1 18 0c0 5-7 12-9 15ZM18 8.8a3 3 0 1 0 0 6 3 3 0 1 0 0-6Z"/>
-      </svg></a></div>
+        </svg></a>
+      </div>
+    </div>
     <button id="lowerVeil" hidden>अंतरपाट पुन्हा पाहा</button>
   </div>
 </div>

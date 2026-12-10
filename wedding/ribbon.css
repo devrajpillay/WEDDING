@@ -106,6 +106,93 @@ html.still #fold *{transition:none!important}
   color:#662b21;background:radial-gradient(ellipse,#fff9eb,#efd291);line-height:1.52
 }
 #occasion h3,#occasion a{color:#831f31}
+#location-pull {
+  --rope-pull: 0px;
+  display: inline-grid;
+  justify-items: center;
+  min-width: 104px;
+  margin: 2px auto 0;
+  padding: 2px 10px 5px;
+  color: #7a2635;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#location-pull.held { cursor: grabbing; }
+
+.location-cord {
+  position: relative;
+  display: block;
+  width: 38px;
+  height: 69px;
+  pointer-events: none;
+}
+
+.location-cord::before,
+.location-cord::after {
+  position: absolute;
+  left: 50%;
+  border-radius: 8px;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.location-cord::before {
+  top: 5px;
+  width: 8px;
+  height: calc(35px + var(--rope-pull));
+  background:
+    repeating-linear-gradient(139deg, #4d2a0929 0 2px, #fff7b9a3 2px 3px, transparent 3px 5px),
+    linear-gradient(90deg, #8e5018, #f5cf79 47%, #a76824);
+  box-shadow: 1px 1px 2px #542e1544;
+}
+
+.location-cord::after {
+  top: 1px;
+  width: 16px;
+  height: 8px;
+  background: linear-gradient(#fff0a8, #c68738 55%, #945319);
+  box-shadow: 0 1px 2px #542e1544;
+}
+
+.location-tassel {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  width: 26px;
+  height: 33px;
+  transform: translate(-50%, var(--rope-pull));
+}
+
+.location-tassel::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0 6px auto;
+  height: 11px;
+  border: 1px solid #a96b27;
+  border-radius: 7px;
+  background: linear-gradient(#fff3ac, #da9a45 55%, #98541d);
+  content: "";
+}
+
+.location-tassel::after {
+  position: absolute;
+  inset: 8px 0 0;
+  background:
+    repeating-linear-gradient(90deg, #9c571e5e 0 1px, #fff0b253 1px 2px, transparent 2px 4px),
+    linear-gradient(90deg, #a36021, #fbe1a0 48%, #b27029);
+  clip-path: polygon(34% 0, 66% 0, 98% 93%, 83% 100%, 17% 100%, 2% 93%);
+  content: "";
+}
+
+.location-pull-label { font-size: .76em; }
+#location-pull.held .location-pull-label { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) #location-pull:not(.held) .location-cord::before { transition: height .24s ease-out; }
+  html:not(.still) #location-pull:not(.held) .location-tassel { transition: transform .24s ease-out; }
+}
 #occasion>h3{font-size:1.48em;margin-top:0}
 .bird{position:absolute;width:47px;top:30px;right:calc(50% + 4px);filter:brightness(.7)}
 .bird.twin{right:auto;left:calc(50% + 4px);transform:scaleX(-1)}
