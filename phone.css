@@ -57,7 +57,7 @@
 #events time{font-variant-numeric:lining-nums;color:#662825}
 #events li:last-child:has(#eventMap:not([hidden])){padding-bottom:34px}
 #eventMap{
-  position:absolute;z-index:1;bottom:-18px;left:50%;transform:translateX(-50%);
+  position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
   box-shadow:0 0 0 4px #ffe6bf,0 5px 10px #82431145;
 }
 #finale{margin:0;background:#571427;color:#ffebc7}

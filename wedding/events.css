@@ -29,6 +29,48 @@
 #events h3{font-size:clamp(24px,6.4vw,32px);line-height:1.35;color:#7a1b2c;margin:0}
 #events p{font:500 italic clamp(17px,4.5vw,23px)/1.22 var(--script);color:#623322}
 #events time{display:block;font:400 clamp(18px,4.9vw,23px)/1.35 Georgia,serif;margin-top:7px;color:#143f35}
+.event-curtain {
+  --curtain-travel: 0%;
+  position: absolute;
+  z-index: 1;
+  inset: 6px;
+  display: none;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .curtains-ready .event-curtain {
+    display: block;
+  }
+}
+
+.event-curtain::before,
+.event-curtain::after {
+  position: absolute;
+  inset-block: 0;
+  width: calc(50% + 1px);
+  border-block: 3px double #dda76b;
+  background:
+    linear-gradient(180deg, #efac7452, transparent 25%, #25040e75 94%),
+    repeating-linear-gradient(96deg, #3c0b21 0%, #641832 7%, #a03e50 12%, #70223c 17%, #3c0b21 24%);
+  box-shadow: inset 0 0 18px #21030c8a;
+  content: "";
+}
+
+.event-curtain::before {
+  left: 0;
+  border-right: 3px double #edc080;
+  transform: translateX(calc(-1 * var(--curtain-travel)));
+}
+
+.event-curtain::after {
+  right: 0;
+  border-left: 3px double #edc080;
+  transform: translateX(var(--curtain-travel));
+}
+#eventMap{position:relative;z-index:2}
 #eventMap,#occasion #map{
   display:inline-flex;justify-content:center;align-items:center;justify-self:center;
   grid-column:1/-1;width:50px;height:50px;padding:0;margin:10px auto 0;
